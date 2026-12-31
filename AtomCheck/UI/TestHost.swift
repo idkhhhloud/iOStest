@@ -59,7 +59,11 @@ struct TestHost: View {
         case .display: DisplayDiagnostics(key: check.key)
         case .touch: TouchDiagnostics(key: check.key)
         case .motion: MotionDiagnostics(key: check.key)
-        case .camera, .audio, .haptics, .security, .radio, .compute: Text("Coming in the next module update.").onAppear { reading.unavailable("Module pending.") }
+        case .camera: CameraDiagnostics(key: check.key)
+        case .audio: AudioDiagnostics(key: check.key)
+        case .haptics: HapticsDiagnostics(key: check.key)
+        case .security: BiometricsDiagnostics(key: check.key)
+        case .radio, .compute: Text("Next module update").onAppear { reading.unavailable("Module pending.") }
         case .device: DeviceDiagnostics(key: check.key)
         }
     }
