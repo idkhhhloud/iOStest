@@ -99,3 +99,29 @@ struct Archive: Codable {
         return archive
     }
 }
+
+extension Session {
+    struct Export: Encodable {
+        struct Row: Encodable {
+            let id: String
+            let title: String
+            let status: Status
+            let result: ResultEntry?
+        }
+
+        let schemaVersion = 1
+        let model: String
+        let system: String
+        let started: Date
+        let summary: [String:Int]
+        let tests: [Row]
+    }
+    func json() throws -> Data {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.prettyPrinted,.sortedKeys]
+        encoder.dateEncodingStrategy = .iso8601
+        let totals = Dictionary(uniqueKeysWithValues: Status.allCases.map { ($0.rawValue,count($0)) })
+        let tests = Check.all.map { Export.Row(id: $0.id, title: $0.title, status: status($0), result: results[$0.id]) }
+        return try encoder.encode(Export(model: model, system: system, started: started, summary: totals, tests: tests))
+    }
+}

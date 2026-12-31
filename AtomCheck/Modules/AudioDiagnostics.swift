@@ -29,7 +29,7 @@ struct AudioDiagnostics: View {
                 if audio.running { audio.stop(); return }
                 Task {
                     guard await AVAudioApplication.requestRecordPermission() else { reading.unavailable("Microphone permission denied."); return }
-                    if audio.visible { audio.record(source,reading) }
+                    if audio.visible && phase != .background { audio.record(source,reading) }
                 }
             }.primaryAction()
             if !audio.running && !audio.samples.isEmpty { Button("Play recent sample") { audio.play(.sample,frequency: 0) } }
@@ -76,8 +76,13 @@ private enum Signal { case left,right,receiver,speaker,center,inverted,sweep,sam
 @Observable private final class SoundCheck {
     let session = AVAudioSession.sharedInstance()
     var visible = false
-    var output = "", input = "", format = "", message = ""
-    var wave: [Double] = [], rms = -100.0, peak = -100.0
+    var output = ""
+    var input = ""
+    var format = ""
+    var message = ""
+    var wave: [Double] = []
+    var rms = -100.0
+    var peak = -100.0
     var running = false
     var sources: [String] = []
     @ObservationIgnored var samples: [Float] = []

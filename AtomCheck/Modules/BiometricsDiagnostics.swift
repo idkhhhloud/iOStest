@@ -43,7 +43,7 @@ struct BiometricsDiagnostics: View {
                     }
                 }
             }
-        }.primaryAction()
+        }.primaryAction().disabled(reading.blocked != nil && context == nil)
         Text(message)
             .onAppear {
                 let la = LAContext()

@@ -85,7 +85,11 @@ struct DisplayDiagnostics: View {
                 if key == "hdr" && UIScreen.main.potentialEDRHeadroom <= 1 { reading.unavailable("No extended display headroom available.") }
             }
             .onChange(of: brightness) { _, v in if original != nil { UIScreen.main.brightness = v } }
-            .onDisappear { if let original { UIScreen.main.brightness = original; self.original = nil } }
+            .onDisappear { if !open, let original { UIScreen.main.brightness = original; self.original = nil } }
+            .onReceive(NotificationCenter.default.publisher(for: UIApplication.didEnterBackgroundNotification)) { _ in
+                if let original { UIScreen.main.brightness = original; self.original = nil }
+                open = false
+            }
         }
     }
     func next() { pattern = (pattern + 1) % 6 }

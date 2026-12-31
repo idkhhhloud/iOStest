@@ -10,7 +10,8 @@ struct HapticsDiagnostics: View {
     @State private var strength = 0.6
     @State private var sharpness = 0.5
     @State private var volume: Float?
-    @State private var up = false, down = false
+    @State private var up = false
+    @State private var down = false
     @State private var orientation = "Waiting"
     @State private var status = ""
     private let session = AVAudioSession.sharedInstance()

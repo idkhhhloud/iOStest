@@ -6,13 +6,6 @@ extension Session {
         "AtomCheck  •  \(model)  •  \(system)\n\(started.formatted())\n" +
         Status.allCases.map { "\($0.rawValue) \(count($0))" }.joined(separator: "   ")
     }
-    func json() throws -> Data {
-        let encoder = JSONEncoder()
-        encoder.outputFormatting = [.prettyPrinted,.sortedKeys]
-        encoder.dateEncodingStrategy = .iso8601
-        return try encoder.encode(Archive(self))
-    }
-
     @MainActor func pdf() -> Data {
         let page = CGRect(x: 0,y: 0,width: 612,height: 792)
         return UIGraphicsPDFRenderer(bounds: page).pdfData { context in

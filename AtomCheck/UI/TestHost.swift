@@ -50,7 +50,7 @@ struct TestHost: View {
         .environment(reading)
         .background(.black)
         .onChange(of: phase) { _, state in
-            if state == .background { reading.immersive = false; paused = true }
+            if state == .background { paused = true }
         }
     }
 

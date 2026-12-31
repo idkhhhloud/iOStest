@@ -54,7 +54,8 @@ struct MotionDiagnostics: View {
     private var reading: Reading?
     private var buffer = SampleBuffer()
     private var count = 0
-    private var first = 0.0, published = 0.0
+    private var first = 0.0
+    private var published = 0.0
     var axes: [[Double]] = []
     var rate = 0.0
     var near = false

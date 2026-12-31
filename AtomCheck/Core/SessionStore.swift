@@ -61,7 +61,6 @@ enum Metric: String, CaseIterable {
     var blocked: String?
     var suggestion: Status?
     var note: String?
-    var immersive = false
     func put(_ key: Metric, _ number: Double) {
         if number.isFinite { metrics[key.rawValue] = number }
     }

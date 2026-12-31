@@ -42,3 +42,19 @@ extension DiagnosticsTests {
         XCTAssertEqual(SampleBuffer.variance(b.axes[1]), 0)
     }
 }
+
+extension DiagnosticsTests {
+    func testReportContainsEveryCheckAndNoUnknownEntries() throws {
+        var s = Session(model: "iPhone14,7", system: "17")
+        s.results["unknown"] = ResultEntry(status: .passed, verification: "secret", date: Date(), measurements: [:])
+        s.results["display.frames"] = ResultEntry(status: .skipped, verification: "manual", date: Date(), measurements: [:], reason: "Interrupted")
+        let data = try s.json()
+        let report = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String:Any])
+        let rows = try XCTUnwrap(report["tests"] as? [[String:Any]])
+        XCTAssertEqual(rows.count,Check.all.count)
+        let counts = report["summary"] as? [String:Int]
+        XCTAssertEqual(counts?["Skipped"],1)
+        XCTAssertEqual(counts?["Untested"], Check.all.count-1)
+        XCTAssertFalse(String(decoding: data,as: UTF8.self).contains("secret"))
+    }
+}
