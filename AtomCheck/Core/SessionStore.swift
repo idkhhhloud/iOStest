@@ -2,7 +2,7 @@ import SwiftUI
 
 @Observable final class SessionStore {
     private var archive: Archive
-    private let file = URL.applicationSupportDirectory.appending(path: "AtomCheck/history.json")
+    private let file: URL
     var warning: String?
     private var writeAllowed = true
     var current: Session { archive.sessions[0] }
@@ -11,11 +11,11 @@ import SwiftUI
     static func fresh() -> Session {
         Session(model: Hardware.identifier, system: ProcessInfo.processInfo.operatingSystemVersionString)
     }
-    init() {
+    init(file: URL = URL.applicationSupportDirectory.appending(path: "AtomCheck/history.json")) {
+        self.file = file
         archive = Archive(Self.fresh())
         if FileManager.default.fileExists(atPath: file.path) {
-            do { archive = try Archive.load(from: file) }
-            catch {
+            do { archive = try Archive.load(from: file) } catch {
                 let backup = file.deletingLastPathComponent().appending(path: UUID().uuidString + ".backup")
                 do {
                     try FileManager.default.moveItem(at: file, to: backup)
@@ -36,7 +36,10 @@ import SwiftUI
         save()
     }
     func newSession() {
-        if !current.results.isEmpty { archive.sessions.insert(Self.fresh(), at: 0); save() }
+        if !current.results.isEmpty {
+            archive.sessions.insert(Self.fresh(), at: 0)
+            save()
+        }
     }
     func delete(_ id: UUID?) {
         let deletingCurrent = id == current.id
@@ -69,7 +72,8 @@ enum Metric: String, CaseIterable {
         blocked = message
     }
     func entry(_ status: Status) -> ResultEntry {
-        ResultEntry(status: status, verification: suggestion == status ? "measured, confirmed" : "manual",
-                    date: Date(), measurements: metrics, reason: blocked ?? note)
+        ResultEntry(
+            status: status, verification: suggestion == status ? "measured, confirmed" : "manual",
+            date: Date(), measurements: metrics, reason: blocked ?? note)
     }
 }

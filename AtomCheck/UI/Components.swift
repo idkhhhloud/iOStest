@@ -6,10 +6,20 @@ extension Color {
 }
 extension Status {
     var color: Color {
-        switch self { case .passed: .green; case .failed: .red; case .skipped: .orange; case .untested: .gray }
+        switch self {
+        case .passed: .green
+        case .failed: .red
+        case .skipped: .orange
+        case .untested: .gray
+        }
     }
     var icon: String {
-        switch self { case .passed: "checkmark.circle.fill"; case .failed: "xmark.circle.fill"; case .skipped: "forward.end.fill"; case .untested: "circle" }
+        switch self {
+        case .passed: "checkmark.circle.fill"
+        case .failed: "xmark.circle.fill"
+        case .skipped: "forward.end.fill"
+        case .untested: "circle"
+        }
     }
 }
 struct Badge: View {
@@ -22,7 +32,8 @@ struct Badge: View {
 }
 extension View {
     func panel() -> some View {
-        padding(16).frame(maxWidth: .infinity, alignment: .leading).background(Color.surface, in: RoundedRectangle(cornerRadius: 20))
+        padding(16).frame(maxWidth: .infinity, alignment: .leading).background(
+            Color.surface, in: RoundedRectangle(cornerRadius: 20))
     }
     func primaryAction() -> some View {
         buttonStyle(.borderedProminent).buttonBorderShape(.capsule).controlSize(.large).foregroundStyle(.black)
@@ -31,10 +42,15 @@ extension View {
 struct Stat: View {
     let label: String
     let value: String
-    init(_ label: String, _ value: String) { self.label = label; self.value = value }
+    init(_ label: String, _ value: String) {
+        self.label = label
+        self.value = value
+    }
     var body: some View {
-        LabeledContent(label) { Text(value).monospacedDigit().multilineTextAlignment(.trailing).foregroundStyle(.white) }
-            .font(.subheadline).foregroundStyle(.secondary)
+        LabeledContent(label) {
+            Text(value).monospacedDigit().multilineTextAlignment(.trailing).foregroundStyle(.white)
+        }
+        .font(.subheadline).foregroundStyle(.secondary)
     }
 }
 struct Graph: View {

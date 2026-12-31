@@ -23,8 +23,13 @@ struct TestHost: View {
                 VStack(alignment: .leading, spacing: 18) {
                     if paused {
                         Text("Test paused while AtomCheck was in the background.")
-                        Button("Restart test") { reading = Reading(); paused = false }.primaryAction()
-                    } else { module }
+                        Button("Restart test") {
+                            reading = Reading()
+                            paused = false
+                        }.primaryAction()
+                    } else {
+                        module
+                    }
                     if let reason = reading.blocked {
                         Text(reason).foregroundStyle(.orange)
                         SettingsLink()
@@ -34,11 +39,18 @@ struct TestHost: View {
             }
             Divider()
             VStack(spacing: 12) {
-                Text(reading.blocked != nil ? "Unavailable • record as skipped" : (reading.suggestion.map { "Measured result • confirm " + $0.rawValue } ?? "Verify the behavior, then record your result."))
-                    .font(.caption).foregroundStyle(.secondary)
+                Text(
+                    reading.blocked != nil
+                        ? "Unavailable • record as skipped"
+                        : (reading.suggestion.map { "Measured result • confirm " + $0.rawValue }
+                            ?? "Verify the behavior, then record your result.")
+                )
+                .font(.caption).foregroundStyle(.secondary)
                 HStack {
                     ForEach([Status.passed, .failed, .skipped], id: \.self) { status in
-                        Button { finish(reading.entry(status)) } label: {
+                        Button {
+                            finish(reading.entry(status))
+                        } label: {
                             Label(status == .skipped ? "Skip" : status.rawValue, systemImage: status.icon)
                                 .font(.subheadline.bold()).frame(maxWidth: .infinity)
                         }.buttonStyle(.bordered).tint(status.color)

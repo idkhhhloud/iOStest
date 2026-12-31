@@ -3,17 +3,21 @@ import UniformTypeIdentifiers
 
 extension Session {
     var summary: String {
-        "AtomCheck  •  \(model)  •  \(system)\n\(started.formatted())\n" +
-        Status.allCases.map { "\($0.rawValue) \(count($0))" }.joined(separator: "   ")
+        "AtomCheck  •  \(model)  •  \(system)\n\(started.formatted())\n"
+            + Status.allCases.map { "\($0.rawValue) \(count($0))" }.joined(separator: "   ")
     }
     @MainActor func pdf() -> Data {
-        let page = CGRect(x: 0,y: 0,width: 612,height: 792)
+        let page = CGRect(x: 0, y: 0, width: 612, height: 792)
         return UIGraphicsPDFRenderer(bounds: page).pdfData { context in
             var y: CGFloat = 0
             func line(_ text: String, _ size: CGFloat, bold: Bool = false) {
-                let attributes: [NSAttributedString.Key: Any] = [.font: bold ? UIFont.boldSystemFont(ofSize: size) : UIFont.systemFont(ofSize: size), .foregroundColor: UIColor.black]
+                let attributes: [NSAttributedString.Key: Any] = [
+                    .font: bold ? UIFont.boldSystemFont(ofSize: size) : UIFont.systemFont(ofSize: size),
+                    .foregroundColor: UIColor.black,
+                ]
                 let rect = CGRect(x: 36, y: y, width: 540, height: 700)
-                let bounds = (text as NSString).boundingRect(with: rect.size, options: .usesLineFragmentOrigin, attributes: attributes, context: nil)
+                let bounds = (text as NSString).boundingRect(
+                    with: rect.size, options: .usesLineFragmentOrigin, attributes: attributes, context: nil)
                 (text as NSString).draw(in: rect, withAttributes: attributes)
                 y += ceil(bounds.height) + 5
             }
@@ -42,7 +46,8 @@ struct ReportsView: View {
     var body: some View {
         List {
             Section {
-                Button("Start new session", systemImage: "plus.circle") { store.newSession() }.disabled(store.current.results.isEmpty)
+                Button("Start new session", systemImage: "plus.circle") { store.newSession() }.disabled(
+                    store.current.results.isEmpty)
             } footer: {
                 Text("History stays on this iPhone. Starting a new session keeps your past results.")
             }
@@ -52,15 +57,25 @@ struct ReportsView: View {
                 } label: {
                     VStack(alignment: .leading, spacing: 6) {
                         Text(session.id == store.current.id ? "Current session" : session.started.formatted()).bold()
-                        Text("\(session.completed) of \(Check.all.count) checked • \(session.count(.failed)) failed").font(.caption).foregroundStyle(.secondary)
+                        Text("\(session.completed) of \(Check.all.count) checked • \(session.count(.failed)) failed")
+                            .font(.caption).foregroundStyle(.secondary)
                     }
                 }.swipeActions {
-                    Button("Delete", role: .destructive) { deleting = session.id; confirm = true }
+                    Button("Delete", role: .destructive) {
+                        deleting = session.id
+                        confirm = true
+                    }
                 }
             }
-            Button("Clear all results", role: .destructive) { deleting = nil; confirm = true }
+            Button("Clear all results", role: .destructive) {
+                deleting = nil
+                confirm = true
+            }
         }.navigationTitle("Reports")
-            .confirmationDialog(deleting == nil ? "Delete all history?" : "Delete this session?", isPresented: $confirm, titleVisibility: .visible) {
+            .confirmationDialog(
+                deleting == nil ? "Delete all history?" : "Delete this session?", isPresented: $confirm,
+                titleVisibility: .visible
+            ) {
                 Button("Delete", role: .destructive) { store.delete(deleting) }
             }
     }
@@ -89,9 +104,14 @@ struct ReportDetail: View {
             }
             ForEach(Check.all) { check in
                 VStack(alignment: .leading, spacing: 5) {
-                    HStack { Text(check.title); Spacer(); Badge(status: session.status(check)) }
+                    HStack {
+                        Text(check.title)
+                        Spacer()
+                        Badge(status: session.status(check))
+                    }
                     if let result = session.results[check.id] {
-                        Text(result.date.formatted() + " • " + result.verification).font(.caption).foregroundStyle(.secondary)
+                        Text(result.date.formatted() + " • " + result.verification).font(.caption).foregroundStyle(
+                            .secondary)
                         if let reason = result.reason { Text(reason).font(.caption) }
                         ForEach(result.measurements.keys.sorted(), id: \.self) { key in
                             Stat(key, number(result.measurements[key] ?? 0))
@@ -115,7 +135,7 @@ struct ShareSheet: UIViewControllerRepresentable {
     let url: URL
     func makeUIViewController(context: Context) -> UIActivityViewController {
         let controller = UIActivityViewController(activityItems: [url], applicationActivities: nil)
-        controller.completionWithItemsHandler = { _,_,_,_ in try? FileManager.default.removeItem(at: url) }
+        controller.completionWithItemsHandler = { _, _, _, _ in try? FileManager.default.removeItem(at: url) }
         return controller
     }
     func updateUIViewController(_ controller: UIActivityViewController, context: Context) {}

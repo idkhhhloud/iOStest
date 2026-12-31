@@ -1,5 +1,5 @@
-import SwiftUI
 import MetalKit
+import SwiftUI
 
 struct MetalSurface: UIViewRepresentable {
     let hdr: Bool
@@ -20,8 +20,12 @@ struct MetalSurface: UIViewRepresentable {
         func draw(in view: MTKView) {
             guard inFlight.wait(timeout: .now()) == .success else { return }
             guard let pipeline, let command = queue?.makeCommandBuffer(),
-                  let pass = view.currentRenderPassDescriptor, let drawable = view.currentDrawable,
-                  let encoder = command.makeRenderCommandEncoder(descriptor: pass) else { inFlight.signal(); return }
+                let pass = view.currentRenderPassDescriptor, let drawable = view.currentDrawable,
+                let encoder = command.makeRenderCommandEncoder(descriptor: pass)
+            else {
+                inFlight.signal()
+                return
+            }
             encoder.setRenderPipelineState(pipeline)
             var arg = config.hdr ? config.value : Float(CACurrentMediaTime() - start)
             encoder.setFragmentBytes(&arg, length: MemoryLayout<Float>.size, index: 0)
@@ -34,7 +38,10 @@ struct MetalSurface: UIViewRepresentable {
                 let ok = command.status == .completed
                 DispatchQueue.main.async {
                     guard let self else { return }
-                    if !ok { self.config.failed(); return }
+                    if !ok {
+                        self.config.failed()
+                        return
+                    }
                     self.count += 1
                     let now = CACurrentMediaTime()
                     if now - self.last > 0.4 {
@@ -53,7 +60,8 @@ struct MetalSurface: UIViewRepresentable {
         let view = MTKView(frame: .zero, device: MTLCreateSystemDefaultDevice())
         let renderer = context.coordinator
         view.isPaused = true
-        guard let device = view.device, let library = device.makeDefaultLibrary(), let queue = device.makeCommandQueue() else {
+        guard let device = view.device, let library = device.makeDefaultLibrary(), let queue = device.makeCommandQueue()
+        else {
             DispatchQueue.main.async { failed() }
             return view
         }
@@ -76,5 +84,8 @@ struct MetalSurface: UIViewRepresentable {
         return view
     }
     func updateUIView(_ view: MTKView, context: Context) { context.coordinator.config = self }
-    static func dismantleUIView(_ view: MTKView, coordinator: Renderer) { view.isPaused = true; view.delegate = nil }
+    static func dismantleUIView(_ view: MTKView, coordinator: Renderer) {
+        view.isPaused = true
+        view.delegate = nil
+    }
 }
