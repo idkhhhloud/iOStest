@@ -30,3 +30,15 @@ final class DiagnosticsTests: XCTestCase {
         XCTAssertThrowsError(try Archive.load(from: url))
     }
 }
+
+extension DiagnosticsTests {
+    func testRollingSignal() {
+        var b = SampleBuffer(capacity: 3)
+        for i in 0...4 { b.append([Double(i), 2]) }
+        b.append([.nan, 1])
+        b.append([1])
+        XCTAssertEqual(b.axes, [[2,3,4],[2,2,2]])
+        XCTAssertEqual(SampleBuffer.variance(b.axes[0]), 2.0/3.0, accuracy: 0.001)
+        XCTAssertEqual(SampleBuffer.variance(b.axes[1]), 0)
+    }
+}
