@@ -1,0 +1,81 @@
+name: Build AtomCheck IPA
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: atomcheck-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Select Xcode and validate project
+        run: |
+          set -euo pipefail
+          if [[ -d /Applications/Xcode_16.4.app ]]; then
+            export DEVELOPER_DIR=/Applications/Xcode_16.4.app/Contents/Developer
+            echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
+          fi
+          xcodebuild -version
+          plutil -lint AtomCheck/Resources/{Info.plist,PrivacyInfo.xcprivacy}
+          xcodebuild -project AtomCheck.xcodeproj -list
+      - name: Build unsigned device app
+        run: |
+          set -euo pipefail
+          xcodebuild -project AtomCheck.xcodeproj -scheme AtomCheck \
+            -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath DerivedData CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM="" ONLY_ACTIVE_ARCH=NO \
+            COMPILER_INDEX_STORE_ENABLE=NO clean build
+      - name: Validate and package
+        run: |
+          set -euo pipefail
+          app=DerivedData/Build/Products/Release-iphoneos/AtomCheck.app
+          test -x "$app/AtomCheck"
+          xcrun lipo -verify_arch arm64 "$app/AtomCheck"
+          plutil -lint "$app/Info.plist" "$app/PrivacyInfo.xcprivacy"
+          for key in NSCameraUsageDescription NSMicrophoneUsageDescription NSMotionUsageDescription \
+            NSFaceIDUsageDescription NSBluetoothAlwaysUsageDescription NSLocationWhenInUseUsageDescription NFCReaderUsageDescription
+          do
+            test -n "$(plutil -extract "$key" raw -o - "$app/Info.plist")"
+          done
+          if codesign -d "$app" 2>/dev/null; then
+            echo "::error::Unexpected signature"
+            exit 1
+          fi
+          test ! -e "$app/embedded.mobileprovision"
+          mkdir -p build/Payload
+          ditto "$app" build/Payload/AtomCheck.app
+          cd build
+          zip -qry AtomCheck-unsigned.ipa Payload
+          unzip -tq AtomCheck-unsigned.ipa
+          unzip -Z1 AtomCheck-unsigned.ipa | grep -Fx Payload/AtomCheck.app/AtomCheck
+          shasum -a 256 AtomCheck-unsigned.ipa >> "$GITHUB_STEP_SUMMARY"
+      - name: Run XCTest on an available iPhone
+        run: |
+          set -euo pipefail
+          id=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          candidates = [d for runtime, group in devices.items() if ".iOS-" in runtime for d in group if d["name"].startswith("iPhone")]
+          print(min(candidates, key=lambda d: d["name"] != "iPhone 14")["udid"])')
+          xcodebuild test -project AtomCheck.xcodeproj -scheme AtomCheck \
+            -destination "platform=iOS Simulator,id=$id" -derivedDataPath DerivedData \
+            -parallel-testing-enabled NO
+      - uses: actions/upload-artifact@v7
+        with:
+          path: build/AtomCheck-unsigned.ipa
+          archive: false
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,291 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+		89E1FD6268CC0F221A2BE178 = {
+			isa = "XCBuildConfiguration";
+			name = "Debug";
+			buildSettings = {
+				SWIFT_VERSION = "5.0";
+				IPHONEOS_DEPLOYMENT_TARGET = "17.0";
+				SDKROOT = "iphoneos";
+				TARGETED_DEVICE_FAMILY = "1";
+				CLANG_ENABLE_MODULES = "YES";
+				CLANG_ENABLE_OBJC_ARC = "YES";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = "NO";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				ENABLE_USER_SCRIPT_SANDBOXING = "YES";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				DEBUG_INFORMATION_FORMAT = "dwarf";
+				ENABLE_TESTABILITY = "YES";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG";
+			};
+		};
+		E6DE6C99132752C914FEF632 = {
+			isa = "XCBuildConfiguration";
+			name = "Release";
+			buildSettings = {
+				SWIFT_VERSION = "5.0";
+				IPHONEOS_DEPLOYMENT_TARGET = "17.0";
+				SDKROOT = "iphoneos";
+				TARGETED_DEVICE_FAMILY = "1";
+				CLANG_ENABLE_MODULES = "YES";
+				CLANG_ENABLE_OBJC_ARC = "YES";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = "NO";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				ENABLE_USER_SCRIPT_SANDBOXING = "YES";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+			};
+		};
+		F8C70E4123C9AE82C42562CC = {
+			isa = "XCConfigurationList";
+			buildConfigurations = (89E1FD6268CC0F221A2BE178, E6DE6C99132752C914FEF632);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = "Release";
+		};
+		37012870024E6970E9C5E9DF = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "App/AtomCheckApp.swift";
+			sourceTree = "<group>";
+		};
+		4734C79019AD37D2FFAC908C = {
+			isa = "PBXBuildFile";
+			fileRef = 37012870024E6970E9C5E9DF;
+		};
+		E779F9C46F9CDAE5EFFAE84E = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Core/Diagnostics.swift";
+			sourceTree = "<group>";
+		};
+		B1C3CA114F58FF02EF29AB72 = {
+			isa = "PBXBuildFile";
+			fileRef = E779F9C46F9CDAE5EFFAE84E;
+		};
+		261125ABC16106A5CCFAD646 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "folder.assetcatalog";
+			path = "Resources/Assets.xcassets";
+			sourceTree = "<group>";
+		};
+		9A6D2A4C2D0FDF7FC422F55D = {
+			isa = "PBXBuildFile";
+			fileRef = 261125ABC16106A5CCFAD646;
+		};
+		A1DDDCA17B34B7D9B07FF292 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "text.plist.xml";
+			path = "Resources/Info.plist";
+			sourceTree = "<group>";
+		};
+		86797026B4B1ECB1EBD7B69C = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "text.xml";
+			path = "Resources/PrivacyInfo.xcprivacy";
+			sourceTree = "<group>";
+		};
+		EA6676FF7BADF8A00F97C05A = {
+			isa = "PBXBuildFile";
+			fileRef = 86797026B4B1ECB1EBD7B69C;
+		};
+		3FCC4CCD306C3ED21FEA0E55 = {
+			isa = "PBXGroup";
+			path = "AtomCheck";
+			children = (37012870024E6970E9C5E9DF, E779F9C46F9CDAE5EFFAE84E, 261125ABC16106A5CCFAD646, A1DDDCA17B34B7D9B07FF292, 86797026B4B1ECB1EBD7B69C);
+			sourceTree = "<group>";
+		};
+		ECDD8B8BB1B5A9FFA5E0DD4F = {
+			isa = "PBXSourcesBuildPhase";
+			buildActionMask = 2147483647;
+			files = (4734C79019AD37D2FFAC908C, B1C3CA114F58FF02EF29AB72);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B6946816167971E383171A8F = {
+			isa = "PBXFrameworksBuildPhase";
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0CF817810A10A52C243850DA = {
+			isa = "PBXResourcesBuildPhase";
+			buildActionMask = 2147483647;
+			files = (9A6D2A4C2D0FDF7FC422F55D, EA6676FF7BADF8A00F97C05A);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8B16EC9E950DC8F5F8B084CC = {
+			isa = "PBXFileReference";
+			explicitFileType = "wrapper.application";
+			includeInIndex = 0;
+			path = "AtomCheck.app";
+			sourceTree = "BUILT_PRODUCTS_DIR";
+		};
+		B3EEA0FC033FFD8DC966474A = {
+			isa = "XCBuildConfiguration";
+			name = "Debug";
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = "com.idkhhhloud.atomcheck";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				INFOPLIST_FILE = "AtomCheck/Resources/Info.plist";
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
+				MARKETING_VERSION = "1.0.0";
+				CURRENT_PROJECT_VERSION = "1";
+			};
+		};
+		9C871994C20BD106EA3058D3 = {
+			isa = "XCBuildConfiguration";
+			name = "Release";
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = "com.idkhhhloud.atomcheck";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				INFOPLIST_FILE = "AtomCheck/Resources/Info.plist";
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
+				MARKETING_VERSION = "1.0.0";
+				CURRENT_PROJECT_VERSION = "1";
+			};
+		};
+		E7950D9C081707462F8C1EFC = {
+			isa = "XCConfigurationList";
+			buildConfigurations = (B3EEA0FC033FFD8DC966474A, 9C871994C20BD106EA3058D3);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = "Release";
+		};
+		458F31F7624FA8B00780904A = {
+			isa = "PBXNativeTarget";
+			buildConfigurationList = E7950D9C081707462F8C1EFC;
+			buildPhases = (ECDD8B8BB1B5A9FFA5E0DD4F, B6946816167971E383171A8F, 0CF817810A10A52C243850DA);
+			buildRules = ();
+			dependencies = ();
+			name = "AtomCheck";
+			productName = "AtomCheck";
+			productReference = 8B16EC9E950DC8F5F8B084CC;
+			productType = "com.apple.product-type.application";
+		};
+		C6F9504FB967F6578631041D = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "DiagnosticsTests.swift";
+			sourceTree = "<group>";
+		};
+		1A7B64E46C0C3D115F7426CA = {
+			isa = "PBXBuildFile";
+			fileRef = C6F9504FB967F6578631041D;
+		};
+		7B2C032F39D73E712F15D0DD = {
+			isa = "PBXGroup";
+			path = "AtomCheckTests";
+			children = (C6F9504FB967F6578631041D);
+			sourceTree = "<group>";
+		};
+		C0396392B05276ED792BF533 = {
+			isa = "PBXSourcesBuildPhase";
+			buildActionMask = 2147483647;
+			files = (1A7B64E46C0C3D115F7426CA);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C59D9730007EDDC4F09AF220 = {
+			isa = "PBXFrameworksBuildPhase";
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FFA71251DF1337551A3DF194 = {
+			isa = "PBXResourcesBuildPhase";
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		91F5274C93E48884DC7375B3 = {
+			isa = "PBXFileReference";
+			explicitFileType = "wrapper.cfbundle";
+			includeInIndex = 0;
+			path = "AtomCheckTests.xctest";
+			sourceTree = "BUILT_PRODUCTS_DIR";
+		};
+		D799BAE6088A90139B415FCC = {
+			isa = "PBXContainerItemProxy";
+			containerPortal = DC76E9F0C0006E8F919E0C51;
+			proxyType = 1;
+			remoteGlobalIDString = 458F31F7624FA8B00780904A;
+			remoteInfo = "AtomCheck";
+		};
+		E9FAD0C6CD43534327C0AF90 = {
+			isa = "PBXTargetDependency";
+			target = 458F31F7624FA8B00780904A;
+			targetProxy = D799BAE6088A90139B415FCC;
+		};
+		F6DCB11ED37672A7F05B1CE9 = {
+			isa = "XCBuildConfiguration";
+			name = "Debug";
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = "com.idkhhhloud.atomcheck.tests";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				GENERATE_INFOPLIST_FILE = "YES";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AtomCheck.app/AtomCheck";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+			};
+		};
+		628AB583255500839C50C0EE = {
+			isa = "XCBuildConfiguration";
+			name = "Release";
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = "com.idkhhhloud.atomcheck.tests";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				GENERATE_INFOPLIST_FILE = "YES";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AtomCheck.app/AtomCheck";
+				BUNDLE_LOADER = "$(TEST_HOST)";
+			};
+		};
+		C3278EA0C3FF3BC1A46E1E78 = {
+			isa = "XCConfigurationList";
+			buildConfigurations = (F6DCB11ED37672A7F05B1CE9, 628AB583255500839C50C0EE);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = "Release";
+		};
+		95CC6A55CF35F31F179E8C5C = {
+			isa = "PBXNativeTarget";
+			buildConfigurationList = C3278EA0C3FF3BC1A46E1E78;
+			buildPhases = (C0396392B05276ED792BF533, C59D9730007EDDC4F09AF220, FFA71251DF1337551A3DF194);
+			buildRules = ();
+			dependencies = (E9FAD0C6CD43534327C0AF90);
+			name = "AtomCheckTests";
+			productName = "AtomCheckTests";
+			productReference = 91F5274C93E48884DC7375B3;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		FBDC4F23F93125BBEEAE800C = {
+			isa = "PBXGroup";
+			children = (8B16EC9E950DC8F5F8B084CC, 91F5274C93E48884DC7375B3);
+			name = "Products";
+			sourceTree = "<group>";
+		};
+		B28B7AF69320201D1CF206EB = {
+			isa = "PBXGroup";
+			children = (3FCC4CCD306C3ED21FEA0E55, 7B2C032F39D73E712F15D0DD, FBDC4F23F93125BBEEAE800C);
+			sourceTree = "<group>";
+		};
+		DC76E9F0C0006E8F919E0C51 = {
+			isa = "PBXProject";
+			attributes = {
+				LastUpgradeCheck = "1640";
+			};
+			buildConfigurationList = F8C70E4123C9AE82C42562CC;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "en";
+			hasScannedForEncodings = 0;
+			knownRegions = ("en", "Base");
+			mainGroup = B28B7AF69320201D1CF206EB;
+			productRefGroup = FBDC4F23F93125BBEEAE800C;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (458F31F7624FA8B00780904A, 95CC6A55CF35F31F179E8C5C);
+		};
+	};
+	rootObject = DC76E9F0C0006E8F919E0C51;
+}
