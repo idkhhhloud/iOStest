@@ -63,7 +63,8 @@ struct TestHost: View {
         case .audio: AudioDiagnostics(key: check.key)
         case .haptics: HapticsDiagnostics(key: check.key)
         case .security: BiometricsDiagnostics(key: check.key)
-        case .radio, .compute: Text("Next module update").onAppear { reading.unavailable("Module pending.") }
+        case .radio: ConnectivityDiagnostics(key: check.key)
+        case .compute: ComputeDiagnostics(key: check.key)
         case .device: DeviceDiagnostics(key: check.key)
         }
     }

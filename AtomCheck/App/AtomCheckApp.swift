@@ -5,7 +5,7 @@ struct AtomCheckApp: App {
     @State private var store = SessionStore()
     var body: some Scene {
         WindowGroup {
-            Dashboard().onAppear { UIDevice.current.isBatteryMonitoringEnabled = true }.environment(store).preferredColorScheme(.dark).tint(.aqua)
+            Dashboard().onAppear { UIDevice.current.isBatteryMonitoringEnabled = true; MetricListener.shared.register() }.environment(store).preferredColorScheme(.dark).tint(.aqua)
         }
     }
 }
